@@ -1,25 +1,19 @@
-# Hostel Management System
-
 students = []
 
-# Function to add student
 def add_student():
     name = input("Enter student name: ")
     roll = input("Enter roll number: ")
     room = input("Enter room number: ")
     fee_paid = float(input("Enter fee paid: "))
     
-    student = {
+    students.append({
         "name": name,
         "roll": roll,
         "room": room,
         "fee_paid": fee_paid
-    }
-    
-    students.append(student)
-    print("✅ Student added successfully!\n")
+    })
+    print("Student added successfully!\n")
 
-# Function to view all students
 def view_students():
     if not students:
         print("No student records found.\n")
@@ -34,48 +28,39 @@ def view_students():
         print("----------------------")
     print()
 
-# Function to search student
 def search_student():
     roll = input("Enter roll number to search: ")
-    found = False
     
     for s in students:
         if s["roll"] == roll:
             print("\nStudent Found:")
             print(s)
-            found = True
-            break
+            return
     
-    if not found:
-        print("❌ Student not found.\n")
+    print("Student not found.\n")
 
-# Function to update fee
 def update_fee():
     roll = input("Enter roll number: ")
     
     for s in students:
         if s["roll"] == roll:
-            extra = float(input("Enter additional fee paid: "))
-            s["fee_paid"] += extra
-            print("✅ Fee updated.\n")
+            s["fee_paid"] += float(input("Enter additional fee paid: "))
+            print("Fee updated.\n")
             return
     
-    print("❌ Student not found.\n")
+    print("Student not found.\n")
 
-# Function to calculate due fee
 def calculate_due():
-    total_fee = 50000 # example yearly fee
+    total_fee = 50000
     roll = input("Enter roll number: ")
     
     for s in students:
         if s["roll"] == roll:
-            due = total_fee - s["fee_paid"]
-            print("Remaining Fee:", due)
+            print("Remaining Fee:", total_fee - s["fee_paid"])
             return
     
-    print("❌ Student not found.\n")
+    print("Student not found.\n")
 
-# Main menu
 while True:
     print("====== Hostel Management System ======")
     print("1. Add Student")
